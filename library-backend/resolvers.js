@@ -14,9 +14,6 @@ const toGraphQLError = (message, invalidArgs, error) =>
 
 // all users share the same hardcoded password, except for the ones listed here
 const DEFAULT_PASSWORD = "secret"
-const USER_PASSWORDS = {
-  testuser: "password123",
-}
 
 const requireLogin = (context) => {
   if (!context.currentUser) {
@@ -106,7 +103,7 @@ const resolvers = {
     login: async (root, args) => {
       const user = await User.findOne({ username: args.username })
 
-      const password = user && (USER_PASSWORDS[user.username] || DEFAULT_PASSWORD)
+      const password = user && (DEFAULT_PASSWORD)
 
       if (!user || args.password !== password) {
         throw new GraphQLError("wrong credentials", {
