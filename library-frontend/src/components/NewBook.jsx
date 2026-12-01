@@ -40,52 +40,66 @@ const NewBook = (props) => {
   }
 
   return (
-    <div>
-      <form onSubmit={submit}>
-        <div>
-          <label>
-            title
+    <>
+      <div className="page-head">
+        <span className="eyebrow">New entry</span>
+        <h2>add book</h2>
+        <p className="page-lead">
+          Add a title to the collection. New authors are created on the fly.
+        </p>
+      </div>
+
+      <div className="panel">
+        <form className="form-stack" onSubmit={submit}>
+          <label className="form-group">
+            <span className="form-label">title</span>
             <input
+              className="form-input"
               value={title}
               onChange={({ target }) => setTitle(target.value)}
             />
           </label>
-        </div>
-        <div>
-          <label>
-            author
+          <label className="form-group">
+            <span className="form-label">author</span>
             <input
+              className="form-input"
               value={author}
               onChange={({ target }) => setAuthor(target.value)}
             />
           </label>
-        </div>
-        <div>
-          <label>
-            published
+          <label className="form-group">
+            <span className="form-label">published</span>
             <input
+              className="form-input"
               type="number"
               value={published}
               onChange={({ target }) => setPublished(target.value)}
             />
           </label>
-        </div>
-        <div>
-          <label>
-            genre
-            <input
-              value={genre}
-              onChange={({ target }) => setGenre(target.value)}
-            />
-          </label>
-          <button onClick={addGenre} type="button">
-            add genre
+          <div className="form-inline">
+            <label className="form-group flex-1">
+              <span className="form-label">genre</span>
+              <input
+                className="form-input"
+                value={genre}
+                onChange={({ target }) => setGenre(target.value)}
+              />
+            </label>
+            <button
+              className="btn btn-secondary"
+              onClick={addGenre}
+              type="button"
+            >
+              add genre
+            </button>
+          </div>
+          <div className="genre-preview">genres: {genres.join(' ')}</div>
+          <button className="btn btn-primary" type="submit">
+            create book
           </button>
-        </div>
-        <div>genres: {genres.join(' ')}</div>
-        <button type="submit">create book</button>
-      </form>
-    </div>
+        </form>
+      </div>
+    </>
   )
 }
 

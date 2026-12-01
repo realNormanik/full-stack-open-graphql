@@ -38,31 +38,46 @@ const LoginForm = ({ show, setToken, setPage }) => {
   }
 
   return (
-    <div>
-      {errorMessage && <div style={{ color: 'red' }}>{errorMessage}</div>}
-      <form onSubmit={submit}>
-        <div>
-          <label>
-            username
+    <>
+      <div className="page-head">
+        <span className="eyebrow">Members</span>
+        <h2>login</h2>
+        <p className="page-lead">
+          Sign in to add books, set birth years and get recommendations.
+        </p>
+      </div>
+
+      {errorMessage && (
+        <div className="notice-error" role="alert">
+          {errorMessage}
+        </div>
+      )}
+
+      <div className="panel">
+        <form className="form-stack" onSubmit={submit}>
+          <label className="form-group">
+            <span className="form-label">username</span>
             <input
+              className="form-input"
               value={username}
               onChange={({ target }) => setUsername(target.value)}
             />
           </label>
-        </div>
-        <div>
-          <label>
-            password
+          <label className="form-group">
+            <span className="form-label">password</span>
             <input
+              className="form-input"
               type="password"
               value={password}
               onChange={({ target }) => setPassword(target.value)}
             />
           </label>
-        </div>
-        <button type="submit">login</button>
-      </form>
-    </div>
+          <button className="btn btn-primary" type="submit">
+            login
+          </button>
+        </form>
+      </div>
+    </>
   )
 }
 

@@ -10,7 +10,7 @@ const Recommend = ({ show, token }) => {
   }
 
   if (meResult.loading || booksResult.loading || !meResult.data?.me) {
-    return <div>loading...</div>
+    return <div className="loading">loading...</div>
   }
 
   const favoriteGenre = meResult.data.me.favoriteGenre
@@ -19,30 +19,39 @@ const Recommend = ({ show, token }) => {
   )
 
   return (
-    <div>
-      <h2>recommendations</h2>
+    <>
+      <div className="page-head">
+        <span className="eyebrow">For you</span>
+        <h2>recommendations</h2>
+      </div>
 
-      <div>
+      <div className="filter-note">
         books in your favorite genre <b>{favoriteGenre}</b>
       </div>
 
-      <table>
-        <tbody>
-          <tr>
-            <th></th>
-            <th>author</th>
-            <th>published</th>
-          </tr>
-          {books.map((a) => (
-            <tr key={a.id}>
-              <td>{a.title}</td>
-              <td>{a.author.name}</td>
-              <td>{a.published}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      {books.length === 0 ? (
+        <div className="empty">Nothing on the shelf yet.</div>
+      ) : (
+        <div className="table-wrap">
+          <table className="data-table">
+            <tbody>
+              <tr>
+                <th>title</th>
+                <th>author</th>
+                <th className="cell-num">published</th>
+              </tr>
+              {books.map((a) => (
+                <tr key={a.id}>
+                  <td>{a.title}</td>
+                  <td>{a.author.name}</td>
+                  <td className="cell-num">{a.published}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
   )
 }
 

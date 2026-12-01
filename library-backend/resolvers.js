@@ -3,6 +3,7 @@ const jwt = require("jsonwebtoken")
 const Author = require("./models/author")
 const Book = require("./models/book")
 const User = require("./models/user")
+const pubsub = require("./pubsub")
 
 const toGraphQLError = (message, invalidArgs, error) =>
   new GraphQLError(`${message}: ${error.message}`, {
@@ -14,6 +15,7 @@ const toGraphQLError = (message, invalidArgs, error) =>
 
 // all users share the same hardcoded password, except for the ones listed here
 const DEFAULT_PASSWORD = "secret"
+const USER_PASSWORDS = {}
 
 const requireLogin = (context) => {
   if (!context.currentUser) {
@@ -59,7 +61,11 @@ const resolvers = {
         throw toGraphQLError("Saving book failed", [args.title, args.author], error)
       }
 
-      return book.populate("author")
+      const populatedBook = await book.populate("author")
+
+      pubsub.publish("BOOK_ADDED", { bookAdded: populatedBook })
+
+      return populatedBook
     },
     editAuthor: async (root, args, context) => {
       requireLogin(context)
@@ -103,7 +109,7 @@ const resolvers = {
     login: async (root, args) => {
       const user = await User.findOne({ username: args.username })
 
-      const password = user && (DEFAULT_PASSWORD)
+      const password = user && (USER_PASSWORDS[user.username] || DEFAULT_PASSWORD)
 
       if (!user || args.password !== password) {
         throw new GraphQLError("wrong credentials", {
@@ -119,8 +125,13 @@ const resolvers = {
       return { value: jwt.sign(userForToken, process.env.JWT_SECRET) }
     },
   },
+  Subscription: {
+    bookAdded: {
+      subscribe: () => pubsub.asyncIterableIterator("BOOK_ADDED"),
+    },
+  },
   Author: {
-    bookCount: (root) => Book.countDocuments({ author: root._id }).exec(),
+    bookCount: (root, args, { loaders }) => loaders.bookCount.load(root._id),
   },
 }
 

@@ -15,7 +15,7 @@ const Books = (props) => {
   }
 
   if (!result.data || !allBooksResult.data) {
-    return <div>loading...</div>
+    return <div className="loading">loading...</div>
   }
 
   const books = result.data.allBooks
@@ -24,41 +24,64 @@ const Books = (props) => {
   ]
 
   return (
-    <div>
-      <h2>books</h2>
+    <>
+      <div className="page-head">
+        <span className="eyebrow">Catalogue</span>
+        <h2>books</h2>
+        <p className="page-lead">
+          Every title in the collection. Narrow it down by genre.
+        </p>
+      </div>
+
+      <div className="chip-bar">
+        {genres.map((g) => (
+          <button
+            className="chip"
+            key={g}
+            aria-pressed={genre === g}
+            onClick={() => setGenre(g)}
+          >
+            {g}
+          </button>
+        ))}
+        <button
+          className="chip"
+          aria-pressed={!genre}
+          onClick={() => setGenre(null)}
+        >
+          all genres
+        </button>
+      </div>
 
       {genre && (
-        <div>
+        <div className="filter-note">
           in genre <b>{genre}</b>
         </div>
       )}
 
-      <table>
-        <tbody>
-          <tr>
-            <th></th>
-            <th>author</th>
-            <th>published</th>
-          </tr>
-          {books.map((a) => (
-            <tr key={a.id}>
-              <td>{a.title}</td>
-              <td>{a.author.name}</td>
-              <td>{a.published}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <div>
-        {genres.map((g) => (
-          <button key={g} onClick={() => setGenre(g)}>
-            {g}
-          </button>
-        ))}
-        <button onClick={() => setGenre(null)}>all genres</button>
-      </div>
-    </div>
+      {books.length === 0 ? (
+        <div className="empty">Nothing on the shelf yet.</div>
+      ) : (
+        <div className="table-wrap">
+          <table className="data-table">
+            <tbody>
+              <tr>
+                <th>title</th>
+                <th>author</th>
+                <th className="cell-num">published</th>
+              </tr>
+              {books.map((a) => (
+                <tr key={a.id}>
+                  <td>{a.title}</td>
+                  <td>{a.author.name}</td>
+                  <td className="cell-num">{a.published}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
   )
 }
 

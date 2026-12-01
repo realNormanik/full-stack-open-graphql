@@ -19,7 +19,7 @@ const Authors = (props) => {
   }
 
   if (result.loading) {
-    return <div>loading...</div>
+    return <div className="loading">loading...</div>
   }
 
   const authors = result.data.allAuthors
@@ -36,60 +36,69 @@ const Authors = (props) => {
   }
 
   return (
-    <div>
-      <h2>authors</h2>
-      <table>
-        <tbody>
-          <tr>
-            <th></th>
-            <th>born</th>
-            <th>books</th>
-          </tr>
-          {authors.map((a) => (
-            <tr key={a.id}>
-              <td>{a.name}</td>
-              <td>{a.born}</td>
-              <td>{a.bookCount}</td>
+    <>
+      <div className="page-head">
+        <span className="eyebrow">Index</span>
+        <h2>authors</h2>
+        <p className="page-lead">
+          Everyone on the shelf, with birth year and book count.
+        </p>
+      </div>
+
+      <div className="table-wrap">
+        <table className="data-table">
+          <tbody>
+            <tr>
+              <th>name</th>
+              <th>born</th>
+              <th className="cell-num">books</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+            {authors.map((a) => (
+              <tr key={a.id}>
+                <td>{a.name}</td>
+                <td>{a.born}</td>
+                <td className="cell-num">{a.bookCount}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {props.token && (
-        <>
+        <div className="panel">
           <h3>Set birthyear</h3>
-          <form onSubmit={submit}>
-            <div>
-              <label>
-                name
-                <select
-                  name="name"
-                  value={selectedName}
-                  onChange={({ target }) => setName(target.value)}
-                >
-                  {authors.map((a) => (
-                    <option key={a.id} value={a.name}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <div>
-              <label>
-                born
-                <input
-                  type="number"
-                  value={born}
-                  onChange={({ target }) => setBorn(target.value)}
-                />
-              </label>
-            </div>
-            <button type="submit">update author</button>
+          <form className="form-inline" onSubmit={submit}>
+            <label className="form-group flex-1">
+              <span className="form-label">name</span>
+              <select
+                className="form-input cursor-pointer"
+                name="name"
+                value={selectedName}
+                onChange={({ target }) => setName(target.value)}
+              >
+                {authors.map((a) => (
+                  <option key={a.id} value={a.name}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="form-group sm:w-36">
+              <span className="form-label">born</span>
+              <input
+                className="form-input"
+                type="number"
+                value={born}
+                onChange={({ target }) => setBorn(target.value)}
+              />
+            </label>
+            <button className="btn btn-primary" type="submit">
+              update author
+            </button>
           </form>
-        </>
+        </div>
       )}
-    </div>
+    </>
   )
 }
 

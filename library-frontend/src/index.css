@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Typography: chunky characterful grotesque for headings, monospace for everything else */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Light theme: butter-cream paper, hard ink outlines, vermilion accent, marker-yellow highlights */
+  --color-canvas: oklch(96.5% 0.03 92);
+  --color-surface: oklch(99% 0.012 92);
+  --color-subtle: oklch(93% 0.045 92);
+  --color-rule: oklch(20% 0.02 60);
+
+  --color-ink: oklch(20% 0.02 60);
+  --color-ink-muted: oklch(44% 0.03 60);
+
+  --color-accent: oklch(66% 0.2 38);
+  --color-accent-strong: oklch(48% 0.2 32);
+  --color-accent-wash: oklch(93% 0.06 50);
+  --color-on-accent: oklch(18% 0.02 60);
+
+  --color-highlight: oklch(90% 0.18 100);
+  --color-on-highlight: oklch(20% 0.02 60);
+
+  --color-danger: oklch(46% 0.21 27);
+  --color-danger-wash: oklch(94% 0.045 27);
+
+  /* Hard offset shadows, drawn in the outline colour */
+  --shadow-hard: 5px 5px 0 0 var(--color-rule);
+  --shadow-hard-sm: 3px 3px 0 0 var(--color-rule);
+
+  --animate-rise: rise 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Dark theme: warm charcoal surfaces, cream outlines, glowing amber accent */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: oklch(16% 0.012 60);
+    --color-surface: oklch(21% 0.014 60);
+    --color-subtle: oklch(26% 0.016 60);
+    --color-rule: oklch(80% 0.04 92);
+
+    --color-ink: oklch(94% 0.02 92);
+    --color-ink-muted: oklch(72% 0.03 92);
+
+    --color-accent: oklch(72% 0.18 45);
+    --color-accent-strong: oklch(82% 0.15 55);
+    --color-accent-wash: oklch(30% 0.06 45);
+    --color-on-accent: oklch(17% 0.015 60);
+
+    --color-highlight: oklch(86% 0.17 100);
+    --color-on-highlight: oklch(18% 0.02 60);
+
+    --color-danger: oklch(76% 0.16 27);
+    --color-danger-wash: oklch(28% 0.07 27);
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-canvas font-sans text-[0.9375rem] leading-relaxed text-ink antialiased transition-colors duration-300;
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-ink) 16%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply m-0 font-display text-ink;
+  }
+
+  h2 {
+    @apply text-4xl leading-none font-extrabold tracking-tighter sm:text-5xl;
+  }
+
+  h3 {
+    @apply text-xl leading-tight font-bold tracking-tight;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  table {
+    @apply w-full;
+  }
+
+  ::selection {
+    @apply bg-highlight text-on-highlight;
+  }
+
+  :focus-visible {
+    @apply outline-[3px] outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* App frame: sticky sidebar on desktop, stacked header on small screens */
+@utility shell {
+  @apply grid min-h-screen grid-cols-1 content-start md:grid-cols-[16rem_1fr];
+}
+
+@utility sidebar {
+  @apply flex flex-col gap-6 border-b-2 border-rule bg-surface px-5 py-5 md:sticky md:top-0 md:h-screen md:border-r-2 md:border-b-0 md:px-6 md:py-8;
+}
+
+@utility brand {
+  @apply inline-flex items-center gap-3 font-display text-2xl font-extrabold tracking-tighter text-ink;
+}
+
+@utility brand-mark {
+  @apply grid size-10 -rotate-3 place-items-center border-2 border-rule bg-highlight font-display text-xl leading-none font-extrabold text-on-highlight shadow-hard-sm;
+}
+
+@utility nav {
+  @apply flex flex-wrap gap-2 md:flex-col md:gap-1.5;
+}
+
+@utility nav-link {
+  @apply flex items-center border-2 border-transparent px-3 py-2 text-left text-sm font-bold text-ink transition duration-100 hover:border-rule hover:bg-highlight hover:text-on-highlight;
+
+  &[aria-current='page'] {
+    @apply border-rule bg-ink text-canvas shadow-hard-sm;
+  }
+}
+
+@utility sidebar-foot {
+  @apply flex items-center gap-3 md:mt-auto md:flex-col md:items-stretch md:gap-4;
+}
+
+@utility session-state {
+  @apply text-xs font-bold tracking-widest text-ink-muted uppercase;
+}
+
+@utility page {
+  @apply mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-8 px-5 py-10 md:px-10 md:py-14;
+}
+
+@utility page-head {
+  @apply flex flex-col items-start gap-4;
+
+  & h2 {
+    @apply underline decoration-highlight decoration-[0.14em] underline-offset-8;
+  }
+}
+
+@utility eyebrow {
+  @apply -rotate-1 border-2 border-rule bg-highlight px-2 py-0.5 text-xs font-bold tracking-widest text-on-highlight uppercase;
+}
+
+@utility page-lead {
+  @apply max-w-prose text-ink-muted;
+}
+
+/* Buttons */
+@utility btn {
+  @apply inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-rule px-4 py-2 text-sm font-bold whitespace-nowrap shadow-hard-sm transition duration-100 hover:-translate-x-px hover:-translate-y-px hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+}
+
+@utility btn-primary {
+  @apply bg-accent text-on-accent;
+}
+
+@utility btn-secondary {
+  @apply bg-surface text-ink hover:bg-highlight hover:text-on-highlight;
+}
+
+@utility btn-sm {
+  @apply px-3 py-1.5 text-xs;
+}
+
+/* Surfaces */
+@utility panel {
+  @apply flex animate-rise flex-col gap-5 border-2 border-rule bg-surface p-5 shadow-hard sm:p-7;
+}
+
+@utility notice-error {
+  @apply animate-rise border-2 border-danger bg-danger-wash px-4 py-3 text-sm font-bold text-danger shadow-hard-sm;
+}
+
+@utility empty {
+  @apply border-2 border-dashed border-rule bg-surface p-8 text-center text-ink-muted;
+}
+
+@utility loading {
+  @apply animate-pulse text-sm font-bold tracking-widest text-ink-muted uppercase;
+}
+
+/* Tables */
+@utility table-wrap {
+  @apply animate-rise overflow-x-auto border-2 border-rule bg-surface shadow-hard;
+}
+
+@utility data-table {
+  @apply border-collapse text-left text-sm;
+
+  & th {
+    @apply border-b-2 border-rule bg-ink px-4 py-3 text-xs font-bold tracking-widest text-canvas uppercase;
+  }
+
+  & td {
+    @apply border-t border-rule/30 px-4 py-3;
+  }
+
+  & tbody tr:nth-child(even) td {
+    @apply bg-subtle/60;
+  }
+
+  & tbody tr:hover td {
+    @apply bg-accent-wash;
+  }
+}
+
+@utility cell-num {
+  @apply text-right tabular-nums;
+}
+
+/* Genre filter */
+@utility chip-bar {
+  @apply flex flex-wrap gap-2;
+}
+
+@utility chip {
+  @apply inline-flex items-center border-2 border-rule bg-surface px-3 py-1 text-xs font-bold tracking-wide text-ink shadow-hard-sm transition duration-100 hover:-translate-x-px hover:-translate-y-px hover:bg-highlight hover:text-on-highlight hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+
+  &[aria-pressed='true'] {
+    @apply bg-ink text-canvas;
+  }
+}
+
+@utility filter-note {
+  @apply text-sm text-ink-muted;
+
+  & b {
+    @apply bg-highlight px-1.5 py-0.5 font-bold text-on-highlight;
+  }
+}
+
+/* Forms */
+@utility form-stack {
+  @apply flex flex-col gap-5;
+}
+
+@utility form-inline {
+  @apply flex flex-col gap-4 sm:flex-row sm:items-end;
+}
+
+@utility form-group {
+  @apply flex flex-col gap-2;
+}
+
+@utility form-label {
+  @apply text-xs font-bold tracking-widest text-ink uppercase;
+}
+
+@utility form-input {
+  @apply w-full border-2 border-rule bg-surface px-3.5 py-2.5 text-sm text-ink shadow-hard-sm transition duration-100 placeholder:text-ink-muted/70 focus:bg-highlight/25 focus:shadow-hard;
+}
+
+@utility genre-preview {
+  @apply border-2 border-dashed border-rule px-3.5 py-2.5 text-sm text-ink-muted;
+}
