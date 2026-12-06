@@ -1,7 +1,7 @@
 const Footer = () => (
-  <footer>
+  <footer className="">
     <p className="py-3 mb-0 text-center text-sm text-foreground">
-      Built with React & Zustand
+      Built with React & Apollo Client
     </p>
 
     {/* GitHub */}
@@ -12,7 +12,7 @@ const Footer = () => (
             target="_blank"
             rel="noreferrer"
             aria-label="github-repo"
-            href="https://github.com/realNormanik/full-stack-open-extension/tree/main/bloglist"
+            href="https://github.com/realNormanik/full-stack-open-graphql/tree/main/library-frontend"
             className="u1 focus:text-g-100 hover:text-[#a6a6a6] text-white text-base font-mono no-underline px-6 pt-[.1875rem] pb-6 m-0 -mb-5 transition-colors duration-[150ms] ease-[cubic-bezier(1,-.115,.975,.855)]"
           >
             <p className="text-current font-normal text-base mt-4 mb-4">

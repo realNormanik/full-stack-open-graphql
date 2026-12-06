@@ -1,4 +1,4 @@
-import { ALL_BOOKS } from './queries'
+import { ALL_BOOKS } from "./queries";
 
 // Adds a book to every cached `allBooks` result it belongs to:
 //  - the unfiltered list (also used for the genre buttons and recommendations)
@@ -10,17 +10,19 @@ export const addBookToCache = (cache, addedBook) => {
     cache.updateQuery({ query: ALL_BOOKS, variables }, (data) => {
       // this query isn't in the cache, nothing to update
       if (!data) {
-        return undefined
+        return undefined;
       }
-      if (data.allBooks.some((b) => b.id === addedBook.id)) {
-        return undefined
-      }
-      return { allBooks: data.allBooks.concat(addedBook) }
-    })
 
-  addTo({})
+      if (data.allBooks.some((b) => b.id === addedBook.id)) {
+        return undefined;
+      }
+
+      return { allBooks: data.allBooks.concat(addedBook) };
+    });
+
+  addTo({});
 
   for (const genre of addedBook.genres) {
-    addTo({ genre })
+    addTo({ genre });
   }
-}
+};

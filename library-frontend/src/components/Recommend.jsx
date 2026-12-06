@@ -1,28 +1,29 @@
-import { useQuery } from '@apollo/client/react'
-import { ALL_BOOKS, ME } from '../queries'
+import { useQuery } from "@apollo/client/react";
+
+import { ALL_BOOKS, ME } from "../queries";
 
 const Recommend = ({ show, token }) => {
-  const meResult = useQuery(ME, { skip: !token })
-  const booksResult = useQuery(ALL_BOOKS)
+  const meResult = useQuery(ME, { skip: !token });
+  const booksResult = useQuery(ALL_BOOKS);
 
   if (!show || !token) {
-    return null
-  }
+    return null;
+  };
 
   if (meResult.loading || booksResult.loading || !meResult.data?.me) {
-    return <div className="loading">loading...</div>
-  }
+    return <div className="loading">Loading…</div>;
+  };
 
-  const favoriteGenre = meResult.data.me.favoriteGenre
+  const favoriteGenre = meResult.data.me.favoriteGenre;
   const books = booksResult.data.allBooks.filter((b) =>
-    b.genres.includes(favoriteGenre)
-  )
+    b.genres.includes(favoriteGenre),
+  );
 
   return (
     <>
       <div className="page-head">
         <span className="eyebrow">For you</span>
-        <h2>recommendations</h2>
+        <h2>Recommendations</h2>
       </div>
 
       <div className="filter-note">
@@ -34,12 +35,17 @@ const Recommend = ({ show, token }) => {
       ) : (
         <div className="table-wrap">
           <table className="data-table">
-            <tbody>
+            <thead>
               <tr>
-                <th>title</th>
-                <th>author</th>
-                <th className="cell-num">published</th>
+                <th scope="col">Title</th>
+                <th scope="col">Author</th>
+                <th scope="col" className="cell-num">
+                  Published
+                </th>
               </tr>
+            </thead>
+
+            <tbody>
               {books.map((a) => (
                 <tr key={a.id}>
                   <td>{a.title}</td>
@@ -52,7 +58,7 @@ const Recommend = ({ show, token }) => {
         </div>
       )}
     </>
-  )
-}
+  );
+};
 
-export default Recommend
+export default Recommend;

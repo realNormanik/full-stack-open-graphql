@@ -1,39 +1,47 @@
-import { useState } from 'react'
-import { useQuery } from '@apollo/client/react'
-import { ALL_BOOKS } from '../queries'
+import { useState } from "react";
+import { useQuery } from "@apollo/client/react";
+
+import { ALL_BOOKS } from "../queries";
 
 const Books = (props) => {
-  const [genre, setGenre] = useState(null)
-  const allBooksResult = useQuery(ALL_BOOKS)
+  const [genre, setGenre] = useState(null);
+  const allBooksResult = useQuery(ALL_BOOKS);
   const result = useQuery(ALL_BOOKS, {
     variables: { genre: genre || undefined },
-    fetchPolicy: 'cache-and-network',
-  })
+    fetchPolicy: "cache-and-network",
+  });
 
   if (!props.show) {
-    return null
-  }
+    return null;
+  };
 
   if (!result.data || !allBooksResult.data) {
-    return <div className="loading">loading...</div>
-  }
+    return <div className="loading">Loading…</div>;
+  };
 
-  const books = result.data.allBooks
+  const books = result.data.allBooks;
   const genres = [
     ...new Set(allBooksResult.data.allBooks.flatMap((b) => b.genres)),
-  ]
+  ];
 
   return (
     <>
       <div className="page-head">
         <span className="eyebrow">Catalogue</span>
-        <h2>books</h2>
+        <h2>Books</h2>
         <p className="page-lead">
           Every title in the collection. Narrow it down by genre.
         </p>
       </div>
 
       <div className="chip-bar">
+        <button
+          className="chip"
+          aria-pressed={!genre}
+          onClick={() => setGenre(null)}
+        >
+          All genres
+        </button>
         {genres.map((g) => (
           <button
             className="chip"
@@ -44,13 +52,6 @@ const Books = (props) => {
             {g}
           </button>
         ))}
-        <button
-          className="chip"
-          aria-pressed={!genre}
-          onClick={() => setGenre(null)}
-        >
-          all genres
-        </button>
       </div>
 
       {genre && (
@@ -64,12 +65,16 @@ const Books = (props) => {
       ) : (
         <div className="table-wrap">
           <table className="data-table">
-            <tbody>
+            <thead>
               <tr>
-                <th>title</th>
-                <th>author</th>
-                <th className="cell-num">published</th>
+                <th scope="col">Title</th>
+                <th scope="col">Author</th>
+                <th scope="col" className="cell-num">
+                  Published
+                </th>
               </tr>
+            </thead>
+            <tbody>
               {books.map((a) => (
                 <tr key={a.id}>
                   <td>{a.title}</td>
@@ -82,7 +87,7 @@ const Books = (props) => {
         </div>
       )}
     </>
-  )
-}
+  );
+};
 
-export default Books
+export default Books;

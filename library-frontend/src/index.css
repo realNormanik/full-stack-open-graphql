@@ -1,40 +1,36 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Typography: chunky characterful grotesque for headings, monospace for everything else */
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Typography: soft, bookish serif for headings, friendly geometric sans for everything else */
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* Light theme: butter-cream paper, hard ink outlines, vermilion accent, marker-yellow highlights */
-  --color-canvas: oklch(96.5% 0.03 92);
-  --color-surface: oklch(99% 0.012 92);
-  --color-subtle: oklch(93% 0.045 92);
-  --color-rule: oklch(20% 0.02 60);
+  /* Light theme: warm paper, slate ink, deep teal brand */
+  --color-background: oklch(98.2% 0.005 95);
+  --color-panel: oklch(100% 0 0);
+  --color-soft: oklch(96% 0.008 95);
+  --color-line: oklch(91% 0.01 95);
 
-  --color-ink: oklch(20% 0.02 60);
-  --color-ink-muted: oklch(44% 0.03 60);
+  --color-foreground: oklch(24% 0.02 250);
+  --color-muted: oklch(50% 0.02 250);
 
-  --color-accent: oklch(66% 0.2 38);
-  --color-accent-strong: oklch(48% 0.2 32);
-  --color-accent-wash: oklch(93% 0.06 50);
-  --color-on-accent: oklch(18% 0.02 60);
+  --color-brand: oklch(50% 0.095 195);
+  --color-brand-ink: oklch(40% 0.09 195);
+  --color-brand-soft: oklch(95% 0.03 195);
+  --color-on-brand: oklch(99% 0.005 195);
 
-  --color-highlight: oklch(90% 0.18 100);
-  --color-on-highlight: oklch(20% 0.02 60);
+  --color-danger: oklch(52% 0.19 27);
+  --color-danger-soft: oklch(96% 0.025 27);
 
-  --color-danger: oklch(46% 0.21 27);
-  --color-danger-wash: oklch(94% 0.045 27);
+  --shadow-card: 0 1px 2px 0 oklch(25% 0.02 250 / 0.05),
+    0 6px 20px -8px oklch(25% 0.02 250 / 0.1);
 
-  /* Hard offset shadows, drawn in the outline colour */
-  --shadow-hard: 5px 5px 0 0 var(--color-rule);
-  --shadow-hard-sm: 3px 3px 0 0 var(--color-rule);
-
-  --animate-rise: rise 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-rise: rise 200ms ease-out both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -43,27 +39,26 @@
   }
 }
 
-/* Dark theme: warm charcoal surfaces, cream outlines, glowing amber accent */
+/* Dark theme: deep blue-slate surfaces, luminous mint-teal brand */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-canvas: oklch(16% 0.012 60);
-    --color-surface: oklch(21% 0.014 60);
-    --color-subtle: oklch(26% 0.016 60);
-    --color-rule: oklch(80% 0.04 92);
+    --color-background: oklch(17% 0.015 225);
+    --color-panel: oklch(21% 0.016 225);
+    --color-soft: oklch(25% 0.016 225);
+    --color-line: oklch(31% 0.016 225);
 
-    --color-ink: oklch(94% 0.02 92);
-    --color-ink-muted: oklch(72% 0.03 92);
+    --color-foreground: oklch(94% 0.008 225);
+    --color-muted: oklch(72% 0.015 225);
 
-    --color-accent: oklch(72% 0.18 45);
-    --color-accent-strong: oklch(82% 0.15 55);
-    --color-accent-wash: oklch(30% 0.06 45);
-    --color-on-accent: oklch(17% 0.015 60);
+    --color-brand: oklch(77% 0.11 190);
+    --color-brand-ink: oklch(85% 0.1 190);
+    --color-brand-soft: oklch(30% 0.05 195);
+    --color-on-brand: oklch(18% 0.03 210);
 
-    --color-highlight: oklch(86% 0.17 100);
-    --color-on-highlight: oklch(18% 0.02 60);
+    --color-danger: oklch(75% 0.15 25);
+    --color-danger-soft: oklch(28% 0.06 25);
 
-    --color-danger: oklch(76% 0.16 27);
-    --color-danger-wash: oklch(28% 0.07 27);
+    --shadow-card: 0 1px 2px 0 oklch(0% 0 0 / 0.3);
   }
 }
 
@@ -74,27 +69,25 @@
   }
 
   body {
-    @apply m-0 min-h-screen bg-canvas font-sans text-[0.9375rem] leading-relaxed text-ink antialiased transition-colors duration-300;
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--color-ink) 16%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-    font-synthesis-weight: none;
+    @apply m-0 min-h-screen bg-background font-sans text-base leading-relaxed text-foreground antialiased;
+  }
+
+  footer {
+    @apply border-t border-line;
   }
 
   h1,
   h2,
   h3 {
-    @apply m-0 font-display text-ink;
+    @apply m-0 font-display text-foreground;
   }
 
   h2 {
-    @apply text-4xl leading-none font-extrabold tracking-tighter sm:text-5xl;
+    @apply text-3xl leading-tight font-semibold tracking-tight sm:text-4xl;
   }
 
   h3 {
-    @apply text-xl leading-tight font-bold tracking-tight;
+    @apply text-lg leading-snug font-semibold;
   }
 
   p {
@@ -110,11 +103,11 @@
   }
 
   ::selection {
-    @apply bg-highlight text-on-highlight;
+    @apply bg-brand-soft text-brand-ink;
   }
 
   :focus-visible {
-    @apply outline-[3px] outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-brand;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -125,119 +118,133 @@
   }
 }
 
-/* App frame: sticky sidebar on desktop, stacked header on small screens */
-@utility shell {
-  @apply grid min-h-screen grid-cols-1 content-start md:grid-cols-[16rem_1fr];
+/* App frame: sticky top bar, centered content column, footer pinned to the bottom */
+@utility app {
+  @apply flex min-h-screen flex-col;
 }
 
-@utility sidebar {
-  @apply flex flex-col gap-6 border-b-2 border-rule bg-surface px-5 py-5 md:sticky md:top-0 md:h-screen md:border-r-2 md:border-b-0 md:px-6 md:py-8;
+@utility topbar {
+  @apply sticky top-0 z-10 border-b border-line bg-background/85 backdrop-blur;
+}
+
+@utility topbar-inner {
+  @apply mx-auto flex w-full max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 md:px-8;
 }
 
 @utility brand {
-  @apply inline-flex items-center gap-3 font-display text-2xl font-extrabold tracking-tighter text-ink;
+  @apply inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground;
 }
 
 @utility brand-mark {
-  @apply grid size-10 -rotate-3 place-items-center border-2 border-rule bg-highlight font-display text-xl leading-none font-extrabold text-on-highlight shadow-hard-sm;
+  @apply grid size-8 place-items-center rounded-lg bg-brand text-on-brand;
+
+  & svg {
+    @apply size-[1.125rem];
+  }
 }
 
 @utility nav {
-  @apply flex flex-wrap gap-2 md:flex-col md:gap-1.5;
+  @apply order-last -mx-2 flex w-full gap-1 overflow-x-auto px-2 md:order-none md:mx-0 md:w-auto md:flex-1 md:overflow-visible md:px-0;
 }
 
 @utility nav-link {
-  @apply flex items-center border-2 border-transparent px-3 py-2 text-left text-sm font-bold text-ink transition duration-100 hover:border-rule hover:bg-highlight hover:text-on-highlight;
+  @apply shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:bg-soft hover:text-foreground;
 
   &[aria-current='page'] {
-    @apply border-rule bg-ink text-canvas shadow-hard-sm;
+    @apply bg-brand-soft text-brand-ink;
   }
 }
 
-@utility sidebar-foot {
-  @apply flex items-center gap-3 md:mt-auto md:flex-col md:items-stretch md:gap-4;
+@utility session {
+  @apply ml-auto flex items-center gap-3;
 }
 
 @utility session-state {
-  @apply text-xs font-bold tracking-widest text-ink-muted uppercase;
-}
+  @apply inline-flex items-center gap-2 text-sm text-muted;
 
-@utility page {
-  @apply mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-8 px-5 py-10 md:px-10 md:py-14;
-}
+  &::before {
+    content: '';
+    @apply size-2 rounded-full bg-line;
+  }
 
-@utility page-head {
-  @apply flex flex-col items-start gap-4;
-
-  & h2 {
-    @apply underline decoration-highlight decoration-[0.14em] underline-offset-8;
+  &[data-active='true']::before {
+    @apply bg-brand;
   }
 }
 
+@utility page {
+  @apply mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-6 px-5 py-8 md:px-8 md:py-12;
+}
+
+@utility page-head {
+  @apply flex flex-col gap-2;
+}
+
 @utility eyebrow {
-  @apply -rotate-1 border-2 border-rule bg-highlight px-2 py-0.5 text-xs font-bold tracking-widest text-on-highlight uppercase;
+  @apply text-xs font-semibold tracking-widest text-brand-ink uppercase;
 }
 
 @utility page-lead {
-  @apply max-w-prose text-ink-muted;
+  @apply max-w-prose text-muted;
 }
 
 /* Buttons */
 @utility btn {
-  @apply inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-rule px-4 py-2 text-sm font-bold whitespace-nowrap shadow-hard-sm transition duration-100 hover:-translate-x-px hover:-translate-y-px hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+  @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors;
 }
 
 @utility btn-primary {
-  @apply bg-accent text-on-accent;
+  @apply bg-brand text-on-brand hover:bg-brand-ink;
 }
 
 @utility btn-secondary {
-  @apply bg-surface text-ink hover:bg-highlight hover:text-on-highlight;
-}
-
-@utility btn-sm {
-  @apply px-3 py-1.5 text-xs;
+  @apply border-line bg-panel text-foreground hover:bg-soft;
 }
 
 /* Surfaces */
 @utility panel {
-  @apply flex animate-rise flex-col gap-5 border-2 border-rule bg-surface p-5 shadow-hard sm:p-7;
+  @apply flex animate-rise flex-col gap-5 rounded-xl border border-line bg-panel p-5 shadow-card sm:p-6;
 }
 
 @utility notice-error {
-  @apply animate-rise border-2 border-danger bg-danger-wash px-4 py-3 text-sm font-bold text-danger shadow-hard-sm;
+  @apply animate-rise rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm font-medium text-danger;
 }
 
 @utility empty {
-  @apply border-2 border-dashed border-rule bg-surface p-8 text-center text-ink-muted;
+  @apply rounded-xl border border-dashed border-line bg-panel p-10 text-center text-muted;
 }
 
 @utility loading {
-  @apply animate-pulse text-sm font-bold tracking-widest text-ink-muted uppercase;
+  @apply flex items-center gap-3 py-6 text-sm text-muted;
+
+  &::before {
+    content: '';
+    @apply size-4 animate-spin rounded-full border-2 border-line border-t-brand;
+  }
 }
 
 /* Tables */
 @utility table-wrap {
-  @apply animate-rise overflow-x-auto border-2 border-rule bg-surface shadow-hard;
+  @apply animate-rise overflow-x-auto rounded-xl border border-line bg-panel shadow-card;
 }
 
 @utility data-table {
   @apply border-collapse text-left text-sm;
 
   & th {
-    @apply border-b-2 border-rule bg-ink px-4 py-3 text-xs font-bold tracking-widest text-canvas uppercase;
+    @apply bg-soft px-4 py-3 font-medium whitespace-nowrap text-muted;
   }
 
   & td {
-    @apply border-t border-rule/30 px-4 py-3;
+    @apply border-t border-line px-4 py-3.5;
   }
 
-  & tbody tr:nth-child(even) td {
-    @apply bg-subtle/60;
+  & td:first-child {
+    @apply font-medium;
   }
 
   & tbody tr:hover td {
-    @apply bg-accent-wash;
+    @apply bg-soft/60;
   }
 }
 
@@ -245,24 +252,28 @@
   @apply text-right tabular-nums;
 }
 
-/* Genre filter */
+/* Genre filter and tags */
 @utility chip-bar {
   @apply flex flex-wrap gap-2;
 }
 
 @utility chip {
-  @apply inline-flex items-center border-2 border-rule bg-surface px-3 py-1 text-xs font-bold tracking-wide text-ink shadow-hard-sm transition duration-100 hover:-translate-x-px hover:-translate-y-px hover:bg-highlight hover:text-on-highlight hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+  @apply inline-flex items-center rounded-full border border-line bg-panel px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-soft hover:text-foreground;
 
   &[aria-pressed='true'] {
-    @apply bg-ink text-canvas;
+    @apply border-brand bg-brand text-on-brand hover:bg-brand-ink hover:text-on-brand;
   }
 }
 
+@utility tag {
+  @apply inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-sm font-medium text-brand-ink;
+}
+
 @utility filter-note {
-  @apply text-sm text-ink-muted;
+  @apply text-sm text-muted;
 
   & b {
-    @apply bg-highlight px-1.5 py-0.5 font-bold text-on-highlight;
+    @apply font-semibold text-foreground;
   }
 }
 
@@ -276,17 +287,33 @@
 }
 
 @utility form-group {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-1.5;
+}
+
+@utility form-grow {
+  @apply flex-1;
+}
+
+@utility form-narrow {
+  @apply sm:w-36;
 }
 
 @utility form-label {
-  @apply text-xs font-bold tracking-widest text-ink uppercase;
+  @apply text-sm font-medium text-foreground;
 }
 
 @utility form-input {
-  @apply w-full border-2 border-rule bg-surface px-3.5 py-2.5 text-sm text-ink shadow-hard-sm transition duration-100 placeholder:text-ink-muted/70 focus:bg-highlight/25 focus:shadow-hard;
+  @apply w-full rounded-lg border border-line bg-background px-3.5 py-2.5 text-sm text-foreground transition placeholder:text-muted/70 hover:border-muted/50 focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/25 focus-visible:outline-none;
+
+  &:is(select) {
+    @apply cursor-pointer;
+  }
 }
 
 @utility genre-preview {
-  @apply border-2 border-dashed border-rule px-3.5 py-2.5 text-sm text-ink-muted;
+  @apply flex min-h-8 flex-wrap items-center gap-2 text-sm text-muted;
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
 }
